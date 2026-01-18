@@ -17,7 +17,38 @@ The system consists of a main **DEX contract** and **MockERC20 tokens**.
 - **OpenZeppelin**: Utilizes industry-standard `IERC20` and `Math` libraries for secure operations.
 
 ## Mathematical Implementation
-1. Constant Product FormulaThe DEX implements the $x \cdot y = k$ invariant. This ensures that the product of the reserves remains constant during a swap (before fees).2. Initial Liquidity (First Provider)The first liquidity provider sets the initial price and receives LP tokens based on the geometric mean:$$\text{liquidityMinted} = \sqrt{\text{amountA} \cdot \text{amountB}}$$3. Subsequent Liquidity AdditionTo prevent price manipulation, subsequent deposits must maintain the current pool ratio:$$\text{amountB\_required} = \frac{\text{amountA} \cdot \text{reserveB}}{\text{reserveA}}$$LP tokens are minted proportionally to the share of the pool:$$\text{liquidityMinted} = \frac{\text{amountA} \cdot \text{totalLiquidity}}{\text{reserveA}}$$4. Liquidity RemovalWhen a user burns LP tokens, they receive a proportional share of the reserves:$$\text{amountA} = \frac{\text{liquidityBurned} \cdot \text{reserveA}}{\text{totalLiquidity}}$$$$\text{amountB} = \frac{\text{liquidityBurned} \cdot \text{reserveB}}{\text{totalLiquidity}}$$5. Token Swaps (with 0.3% fee)Trading fees are applied to the input amount. We use 997/1000 to represent a 99.7% multiplier (0.3% fee):amountInWithFee = amountIn * 997numerator = amountInWithFee * reserveOutdenominator = (reserveIn * 1000) + amountInWithFee$$\text{amountOut} = \frac{\text{numerator}}{\text{denominator}}$$This implementation ensures that the fee remains in the pool, causing the constant $k$ to increase slightly with every trade, benefiting all liquidity providers.
+
+### 1. Constant Product Formula
+The DEX implements the $x \cdot y = k$ invariant. This ensures that the product of the reserves remains constant during a swap (before fees).
+
+
+
+### 2. Initial Liquidity (First Provider)
+The first liquidity provider sets the initial price and receives LP tokens based on the geometric mean:
+$$\text{liquidityMinted} = \sqrt{\text{amountA} \cdot \text{amountB}}$$
+
+### 3. Subsequent Liquidity Addition
+To prevent price manipulation, subsequent deposits must maintain the current pool ratio:
+$$\text{amountB\_required} = \frac{\text{amountA} \cdot \text{reserveB}}{\text{reserveA}}$$
+
+LP tokens are minted proportionally to the share of the pool:
+$$\text{liquidityMinted} = \frac{\text{amountA} \cdot \text{totalLiquidity}}{\text{reserveA}}$$
+
+### 4. Liquidity Removal
+When a user burns LP tokens, they receive a proportional share of the reserves:
+$$\text{amountA} = \frac{\text{liquidityBurned} \cdot \text{reserveA}}{\text{totalLiquidity}}$$
+$$\text{amountB} = \frac{\text{liquidityBurned} \cdot \text{reserveB}}{\text{totalLiquidity}}$$
+
+### 5. Token Swaps (with 0.3% fee)
+Trading fees are applied to the input amount. We use 997/1000 to represent a 99.7% multiplier (0.3% fee):
+
+- **amountInWithFee** = `amountIn * 997`
+- **numerator** = `amountInWithFee * reserveOut`
+- **denominator** = `(reserveIn * 1000) + amountInWithFee`
+
+$$\text{amountOut} = \frac{\text{numerator}}{\text{denominator}}$$
+
+> **Note:** This implementation ensures that the fee remains in the pool, causing the constant $k$ to increase slightly with every trade, benefiting all liquidity providers.
 ### Constant Product Formula
 The implementation ensures that the product of the reserves remains constant (invariant) during swaps:
 $$x \cdot y = k$$
@@ -46,7 +77,7 @@ A **0.3% fee** is applied to every swap. This fee is calculated before the swap 
 ### Installation
 1. Clone the repository:
 ```bash
-git clone <your-repo-url>
+git clone <https://github.com/prabhasupriya/automatic-_market_maker_protocol-.git>
 cd dex-amm
 Start Docker environment:
 
