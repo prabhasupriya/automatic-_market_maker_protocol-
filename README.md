@@ -27,13 +27,9 @@ The DEX implements the $x \cdot y = k$ invariant. This ensures that the product 
 The first liquidity provider sets the initial price and receives LP tokens based on the geometric mean:
 $$\text{liquidityMinted} = \sqrt{\text{amountA} \cdot \text{amountB}}$$
 
-### 3. Subsequent Liquidity Addition
-To prevent price manipulation, subsequent deposits must maintain the current pool ratio:
-$$\text{amountB\_required} = \frac{\text{amountA} \cdot \text{reserveB}}{\text{reserveA}}$$
-
-LP tokens are minted proportionally to the share of the pool:
+### 3.  Subsequent Liquidity Addition
+To prevent price manipulation, subsequent deposits must maintain the current pool ratio. LP tokens are minted proportionally to the share of the pool:
 $$\text{liquidityMinted} = \frac{\text{amountA} \cdot \text{totalLiquidity}}{\text{reserveA}}$$
-
 ### 4. Liquidity Removal
 When a user burns LP tokens, they receive a proportional share of the reserves:
 $$\text{amountA} = \frac{\text{liquidityBurned} \cdot \text{reserveA}}{\text{totalLiquidity}}$$
